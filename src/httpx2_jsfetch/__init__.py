@@ -22,8 +22,15 @@ from httpx2._exceptions import (
 from httpx2._models import Request, Response
 from httpx2._transports.base import AsyncBaseTransport, BaseTransport
 from httpx2._types import AsyncByteStream, CertTypes, ProxyTypes, SyncByteStream
-from pyjs import JsException, JsValue, js, to_js  # type: ignore[import-not-found]
+from pyjs import js, to_js  # type: ignore[import-not-found]
 from typing_extensions import Self
+
+try:
+    from pyjs import JSException as JsException  # type: ignore[import-not-found]
+    from pyjs import JSProxy as JsValue  # type: ignore[import-not-found]
+except ImportError:
+    # pyjs before 6.0 used these names for its exception and proxy types.
+    from pyjs import JsException, JsValue  # type: ignore[import-not-found]
 
 T = TypeVar("T", bound="JavascriptFetchTransport")
 A = TypeVar("A", bound="AsyncJavascriptFetchTransport")
